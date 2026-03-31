@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FoodSpot</title>
+
+<style>
+body{
+font-family: system-ui, Arial;
+margin:0;
+background:#f6f7fb;
+}
+
+header{
+background:#111;
+color:white;
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+}
+
+nav a{
+color:white;
+margin-left:25px;
+cursor:pointer;
+text-decoration:none;
+}
+
+.hero{
+background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+background-size:cover;
+padding:90px 20px;
+text-align:center;
+color:white;
+}
+
+.search input{
+padding:12px;
+width:320px;
+border-radius:8px;
+border:none;
+}
+
+.section{
+display:none;
+padding:40px;
+max-width:1200px;
+margin:auto;
+}
+
+.active{display:block;}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+cursor:pointer;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card img{
+width:100%;
+height:170px;
+object-fit:cover;
+}
+
+.category{
+background:white;
+padding:18px;
+border-radius:10px;
+text-align:center;
+cursor:pointer;
+}
+
+.comment{
+background:#fff;
+padding:10px;
+margin-top:8px;
+border-radius:8px;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>FoodSpot</h1>
+<nav>
+<a onclick="show('home')">Home</a>
+<a onclick="show('restaurants')">Restaurants</a>
+<a onclick="show('news')">Food News</a>
+</nav>
+</header>
+
+<div class="hero">
+<h2>Discover Restaurants</h2>
+<div class="search">
+<input id="searchBox" onkeyup="searchRestaurant()" placeholder="Search restaurant...">
+</div>
+</div>
+
+<section id="home" class="section active">
+
+<h2>Categories</h2>
+<div class="grid">
+<div class="category" onclick="filterCategory('Fast Food')">🍔 Fast Food</div>
+<div class="category" onclick="filterCategory('Coffee')">☕ Coffee</div>
+<div class="category" onclick="filterCategory('Pizza')">🍕 Pizza</div>
+<div class="category" onclick="filterCategory('Asian')">🍣 Asian</div>
+<div class="category" onclick="filterCategory('Healthy')">🥗 Healthy</div>
+<div class="category" onclick="filterCategory('Grill')">🍗 Grill</div>
+<div class="category" onclick="filterCategory('Local')">⭐ Local Favorites</div>
+</div>
+
+<br>
+
+<h2>Popular Restaurants</h2>
+<div class="grid" id="featured"></div>
+
+</section>
+
+<section id="restaurants" class="section">
+<button onclick="show('home')">⬅ Back</button>
+<h2>Restaurant Directory</h2>
+<div class="grid" id="restaurantList"></div>
+</section>
+
+<section id="restaurantPage" class="section">
+<button onclick="show('restaurants')">⬅ Back</button>
+
+<h2 id="name"></h2>
+<img id="image" style="max-width:600px;border-radius:12px">
+
+<p id="history"></p>
+
+<h3>Menu</h3>
+<p id="menu"></p>
+
+<h3>Contact</h3>
+<p id="contact"></p>
+
+<h3>Rate this restaurant</h3>
+<button onclick="rateRestaurant(5)">⭐</button>
+<button onclick="rateRestaurant(4)">⭐</button>
+<button onclick="rateRestaurant(3)">⭐</button>
+<button onclick="rateRestaurant(2)">⭐</button>
+<button onclick="rateRestaurant(1)">⭐</button>
+
+<p id="ratingScore"></p>
+
+<h3>Comments</h3>
+<input id="commentInput" placeholder="Write comment">
+<button onclick="addComment()">Post</button>
+
+<div id="comments"></div>
+
+</section>
+
+<section id="news" class="section">
+
+<h2>🍽 Food News</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://retailinsider.b-cdn.net/wp-content/uploads/2021/04/CP9A3809_1_3000_1596042188-1-1068x561.jpeg">
+<h3>New Wingstop Locations Opening</h3>
+<p>Wingstop is expanding with new stores opening across major cities this year.</p>
+</div>
+
+<div class="card">
+<img src="https://metro.co.uk/wp-content/uploads/2024/08/SEC_218247354-087a_1724408121.jpg?quality=90&strip=all&w=1200&h=630&crop=1">
+<h3>McDonald's Testing New Menu Items</h3>
+<p>McDonald's is testing spicy burgers and new dessert items in select locations.</p>
+</div>
+
+<div class="card">
+<img src="https://www.mensjournal.com/.image/t_share/MjE1MjQ1OTI5NTEzNDk0MDM1/starbucks-new-summer-beverages.jpg">
+<h3>Starbucks Releases New Summer Drinks</h3>
+<p>Starbucks introduces refreshing fruit-based drinks for the summer season.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+<h3>Pizza Chains Competing for Delivery</h3>
+<p>Pizza restaurants are launching faster delivery services and better deals.</p>
+</div>
+
+<div class="card">
+<img src="https://rs-menus-api.roocdn.com/images/d45f9a24-1972-40ce-b59d-7543ab3491d0/image.jpeg?width=1200&height=630&fit=crop">
+<h3>Nando's Popularity Growing Worldwide</h3>
+<p>Nando's continues to expand with new restaurants in more countries.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1553621042-f6e147245754">
+<h3>Sushi Restaurants Trending</h3>
+<p>Sushi restaurants are becoming one of the fastest growing food categories.</p>
+</div>
+
+<div class="card">
+<img src="https://www.foodnavigator.com/resizer/v2/EXHKQH3IJNH5TFG7VQ7BJSAYWM.jpg?auth=f166bdd8681e82f68a769131793d8a8c838dbef74a6f8f9800dfe8f73ab6905a&smart=true">
+<h3>Healthy Food Boom</h3>
+<p>Healthy restaurants like Freshii are growing as people want better options.</p>
+</div>
+
+<div class="card">
+<img src="https://cms.getnomad.app/uploads/URL_3_best_food_delivery_apps_for_visitors_to_usa_1_e8b9e82db7.jpg">
+<h3>Food Delivery Apps Expanding</h3>
+<p>Delivery apps continue to partner with more restaurants worldwide.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+<h3>Food Trends in 2026</h3>
+<p>Experts say grilled food, sushi, and healthy bowls will dominate this year.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+<h3>Late Night Food Becoming Popular</h3>
+<p>Restaurants like Donair spots are booming with late-night crowds.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1525755662778-989d0524087e">
+<h3>Local Restaurants Getting More Support</h3>
+<p>People are supporting local restaurants more than ever before.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe">
+<h3>Top Food Cities Growing Fast</h3>
+<p>Many cities are becoming global food destinations for tourists.</p>
+</div>
+
+</div>
+
+</section>
+</section>
+
+<footer>
+<p>© 2026 FoodSpot</p>
+📘 Facebook | 📸 Instagram | 🐦 Twitter
+<br>
+info@foodspot.com | 604-555-8282
+</footer>
+
+<script>
+
+function show(id){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+let currentRestaurantIndex=null;
+
+const restaurants=[
+
+{name:"Wingstop",category:"Fast Food",img:"https://www.savespree.com/images/offers/651226/wingstop-wednesdays-are-back-with-free-delivery-every-wednesday-in-september-and-october-on-digital-orders-1-max.jpg",menu:"Wings, Fries",history:"Wingstop famous for wings.",contact:"wing@email.com",score:0,ratings:0,comments:[]},
+
+{name:"McDonald's",category:"Fast Food",img:"https://wallpapers.com/images/hd/mcdonald-s-food-pictures-1980-x-1320-m3hsuda47iagwf0o.jpg",menu:"Big Mac, Fries",history:"Global fast food chain.",contact:"mc@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Starbucks",category:"Coffee",img:"https://tse1.mm.bing.net/th/id/OIP.XbiTfklGtWQU8YysimPDxwHaFQ?pid=Api&P=0&h=180",menu:"Latte, Coffee",history:"Coffee company.",contact:"sb@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Tim Hortons",category:"Coffee",img:"https://tse1.mm.bing.net/th/id/OIP.qLSETB4nu1p6VaJizs1qXAHaDt?pid=Api&P=0&h=180",menu:"Coffee, Donuts",history:"Canadian coffee chain.",contact:"tim@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Domino's Pizza",category:"Pizza",img:"https://media-cdn.grubhub.com/image/upload/d_search:browse-images:default.jpg/w_1200,q_auto,fl_lossy,dpr_auto,c_fill,f_auto,h_800,g_auto/njmzvnbspsiflwzmrybb",menu:"Pizza",history:"Pizza delivery.",contact:"dom@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Panda Express",category:"Asian",img:"https://tb-static.uber.com/prod/image-proc/processed_images/6e376d3a147a69937e544f1ec39bca86/3ac2b39ad528f8c8c5dc77c59abb683d.jpeg",menu:"Orange Chicken",history:"Chinese fast food.",contact:"panda@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Chipotle",category:"Fast Food",img:"https://a.mktgcdn.com/p/4mI5DBnv9tguja0CYp0LOs6DODKroFbx4pleCscWKR4/1000x1000.jpg",menu:"Burritos",history:"Mexican grill.",contact:"chip@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Freshii",category:"Healthy",img:"https://media-cdn.grubhub.com/image/upload/d_search:browse-images:default.jpg/w_1200,q_auto:low,fl_lossy,dpr_2.0,c_fill,f_auto,h_800,g_auto/izzkymbfhrgp8eqotpu8",menu:"Salads",history:"Healthy food chain.",contact:"fresh@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Subway",category:"Fast Food",img:"https://f.roocdn.com/images/menus/70745/header-image.jpg?auto=webp&fit=crop&format=jpg&height=630&v=1538996934&width=1200",menu:"Subs",history:"Sandwich chain.",contact:"sub@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Pizza Hut",category:"Pizza",img:"https://tb-static.uber.com/prod/image-proc/processed_images/3d6478309913a3f569f27938fecfb342/3ac2b39ad528f8c8c5dc77c59abb683d.jpeg",menu:"Pizza",history:"Pizza restaurant.",contact:"hut@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Nando's",category:"Grill",img:"https://www.londondesigneroutlet.com/wp-content/uploads/2023/06/Table-of-Nandos-food-and-side-dishes.jpg",menu:"Peri Chicken",history:"Portuguese flame-grilled chicken.",contact:"nandos@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Osaka Sushi",category:"Asian",img:"https://img.restaurantguru.com/c808-Osaka-Japanese-House-Culpeper-food.jpg",menu:"Sushi Rolls",history:"Popular sushi restaurant.",contact:"osaka@email.com",score:0,ratings:0,comments:[]},
+
+{name:"White Spot",category:"Local",img:"https://tb-static.uber.com/prod/image-proc/processed_images/22115f503ce1b07cb33437fb6b4acee3/fb86662148be855d931b37d6c1e5fcbe.jpeg",menu:"Burgers",history:"Classic Vancouver restaurant.",contact:"white@email.com",score:0,ratings:0,comments:[]},
+
+{name:"Donair Dude",category:"Local",img:"https://tb-static.uber.com/prod/image-proc/processed_images/3a81f5b23a8cd8c80e88fcd58c85c855/885ba8620d45ab36746a0e8c7b85ee66.jpeg",menu:"Donair Wrap",history:"Late night donair spot.",contact:"donair@email.com",score:0,ratings:0,comments:[]}
+
+];
+
+function loadRestaurants(){
+let list=document.getElementById("restaurantList");
+let featured=document.getElementById("featured");
+list.innerHTML="";
+featured.innerHTML="";
+
+restaurants.forEach((r,i)=>{
+let card=`<div class="card" onclick="openRestaurant(${i})">
+<img src="${r.img}">
+<h3>${r.name}</h3>
+</div>`;
+list.innerHTML+=card;
+if(i<6) featured.innerHTML+=card;
+});
+}
+
+function openRestaurant(i){
+currentRestaurantIndex=i;
+show("restaurantPage");
+
+let r=restaurants[i];
+
+name.innerText=r.name;
+image.src=r.img;
+history.innerText=r.history;
+menu.innerText=r.menu;
+contact.innerText=r.contact;
+
+updateRating();
+loadComments();
+}
+
+function filterCategory(cat){
+show("restaurants");
+let list=document.getElementById("restaurantList");
+list.innerHTML="";
+
+restaurants.forEach((r,i)=>{
+if(r.category===cat){
+list.innerHTML+=`
+<div class="card" onclick="openRestaurant(${i})">
+<img src="${r.img}">
+<h3>${r.name}</h3>
+</div>`;
+}
+});
+}
+
+function searchRestaurant(){
+let input=document.getElementById("searchBox").value.toLowerCase();
+show("restaurants");
+let list=document.getElementById("restaurantList");
+list.innerHTML="";
+
+restaurants.forEach((r,i)=>{
+if(r.name.toLowerCase().includes(input)){
+list.innerHTML+=`
+<div class="card" onclick="openRestaurant(${i})">
+<img src="${r.img}">
+<h3>${r.name}</h3>
+</div>`;
+}
+});
+}
+
+function rateRestaurant(stars){
+let r=restaurants[currentRestaurantIndex];
+r.score+=stars;
+r.ratings+=1;
+updateRating();
+}
+
+function updateRating(){
+let r=restaurants[currentRestaurantIndex];
+if(r.ratings===0){
+ratingScore.innerText="No ratings yet";
+return;
+}
+let avg=(r.score/r.ratings).toFixed(1);
+ratingScore.innerText="⭐ Rating: "+avg+" / 5";
+}
+
+function addComment(){
+let text=commentInput.value;
+if(text==="") return;
+restaurants[currentRestaurantIndex].comments.push(text);
+commentInput.value="";
+loadComments();
+}
+
+function loadComments(){
+comments.innerHTML="";
+restaurants[currentRestaurantIndex].comments.forEach(c=>{
+comments.innerHTML+=`<div class="comment">${c}</div>`;
+});
+}
+
+loadRestaurants();
+
+</script>
+
+</body>
+</html>
